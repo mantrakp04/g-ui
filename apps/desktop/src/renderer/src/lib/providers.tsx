@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ipcLink } from 'electron-trpc/renderer'
+import { ipcLink } from 'electron-trpc-experimental/renderer'
 import superjson from 'superjson'
 import { trpc } from './trpc'
 
@@ -16,8 +16,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
   const [trpcClient] = useState(() =>
     trpc.createClient({
-      links: [ipcLink()],
-      transformer: superjson
+      links: [ipcLink({ transformer: superjson })]
     })
   )
 

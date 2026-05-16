@@ -1,7 +1,9 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import { exposeElectronTRPC } from 'electron-trpc/main'
+import { exposeElectronTRPC } from 'electron-trpc-experimental/preload'
 
-exposeElectronTRPC()
+process.once('loaded', () => {
+  exposeElectronTRPC()
+})
 
 const api = {
   platform: process.platform,

@@ -13,6 +13,6 @@ export interface Context {
   db: DB
 }
 
-export function createContext(): Context {
+export async function createContext(): Promise<Context> {
   return { db: getDb() }
 }

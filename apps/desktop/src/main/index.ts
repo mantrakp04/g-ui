@@ -1,6 +1,6 @@
 import { app, BrowserWindow, shell } from 'electron'
 import { join } from 'node:path'
-import { createIPCHandler } from 'electron-trpc/main'
+import { createIPCHandler } from 'electron-trpc-experimental/main'
 import { env } from '@g-ui/env/main'
 import { appRouter } from './trpc/router'
 import { createContext } from './trpc/context'
@@ -18,7 +18,11 @@ function createWindow(): void {
     }
   })
 
-  createIPCHandler({ router: appRouter, windows: [mainWindow], createContext })
+  createIPCHandler({
+    router: appRouter,
+    windows: [mainWindow],
+    createContext
+  })
 
   mainWindow.on('ready-to-show', () => mainWindow.show())
 
