@@ -1,0 +1,24 @@
+:root {
+  font-family: system-ui, -apple-system, sans-serif;
+  color-scheme: light dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0b0b0f;
+  color: #f4f4f5;
+}
+
+a { color: #7dd3fc; }
+
+nav {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #27272a;
+}
+
+main { padding: 1.5rem; }
